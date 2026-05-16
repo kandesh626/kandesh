@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile IQ - Premium Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <header class="main-header">
+        <div class="logo">Mobile <span>IQ</span></div>
+        <button class="btn-add-post" id="openAddPostBtn">
+            <span>➕</span> ڕیکلامی نوێ
+        </button>
+    </header>
+
+    <section class="search-filter-container">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="بۆچی دەگەڕێیت؟ (ئایفۆن, ڕێدمی, هۆنەر...)">
+        </div>
+        
+        <div class="brands-wrapper" id="brandsFilter">
+            <div class="brand-chip active" data-brand="all">هەموو مۆدێلەکان</div>
+            <div class="brand-chip" data-brand="Apple">Apple 🍏</div>
+            <div class="brand-chip" data-brand="Samsung">Samsung ✨</div>
+            <div class="brand-chip" data-brand="Redmi">Redmi 🔴</div>
+            <div class="brand-chip" data-brand="Honor">Honor 💎</div>
+            <div class="brand-chip" data-brand="Infinix">Infinix ⚡</div>
+            <div class="brand-chip" data-brand="Huawei">Huawei 🌸</div>
+            <div class="brand-chip" data-brand="Poco">Poco 🟡</div>
+        </div>
+    </section>
+
+    <main class="products-container">
+        <div class="product-card" data-id="1" data-brand="Apple">
+            <div class="product-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?q=80&w=500" alt="iPhone">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">iPhone 11 mini</h3>
+                <div class="product-meta">
+                    <span>📍 هەولێر</span>
+                    <span>🔋 پاتری 85%</span>
+                </div>
+                <div class="product-price">$320</div>
+            </div>
+        </div>
+
+        <div class="product-card" data-id="2" data-brand="Infinix">
+            <div class="product-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?q=80&w=500" alt="Infinix">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Infinix Note 10 Pro</h3>
+                <div class="product-meta">
+                    <span>📍 سلێمانی</span>
+                    <span>📦 کارتۆن گۆڕدراو</span>
+                </div>
+                <div class="product-price">$165</div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fullscreen-modal" id="productModal">
+        <div class="modal-header">
+            <button class="btn-close-modal" id="closeModalBtn">✕</button>
+        </div>
+        <div class="modal-image-slider">
+            <img id="modalImg" src="" alt="Product Image">
+        </div>
+        <div class="modal-body">
+            <div class="modal-price" id="modalPrice"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            
+            <div class="specs-grid">
+                <div class="spec-item"><span class="spec-label">کۆمپانیا</span><span class="spec-value" id="modalBrand"></span></div>
+                <div class="spec-item"><span class="spec-label">بیرگە</span><span class="spec-value" id="modalStorage"></span></div>
+                <div class="spec-item"><span class="spec-label">ڕەنگ</span><span class="spec-value" id="modalColor"></span></div>
+                <div class="spec-item"><span class="spec-label">پاکێج</span><span class="spec-value" id="modalCondition"></span></div>
+                <div class="spec-item"><span class="spec-label">شار</span><span class="spec-value" id="modalCity"></span></div>
+                <div class="spec-item"><span class="spec-label">ژمارەی تەلەفۆن</span><span class="spec-value" id="modalPhoneDisplay" style="color: #3B82F6; direction: ltr; display: inline-block; font-weight: 800;"></span></div>
+            </div>
+
+            <div class="seller-note">
+                <span class="spec-label" style="margin-bottom: 6px;">تێبینی فرۆشیار:</span>
+                <p id="modalNote"></p>
+            </div>
+        </div>
+
+        <div class="modal-actions-bar">
+            <a href="#" class="btn-contact btn-phone" id="phoneLink">📞 پەیوەندی تەلەفۆنی</a>
+            <a href="#" class="btn-contact btn-whatsapp" id="whatsappLink">💬 نامەی واتسئەپ</a>
+        </div>
+    </div>
+
+    <div class="fullscreen-modal" id="sellerModal">
+        <div class="modal-header">
+            <button class="btn-close-modal" id="closeSellerModalBtn">✕</button>
+        </div>
+        <div class="modal-body" style="margin-top: 60px;">
+            <h2 class="modal-title" style="background: linear-gradient(135deg, #3B82F6, #00F5A0); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">بڵاوکردنەوەی ڕیکلام</h2>
+            
+            <form id="addPostForm" class="premium-form">
+                <div class="form-section-title">👤 زانیاری فرۆشیار (خۆتۆمارکردن)</div>
+                <div class="form-group">
+                    <input type="text" id="sellerName" placeholder="ناوی سیانیت" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="sellerPhone" placeholder="ژمارەی تەلەفۆن (بۆ پەیوەندی و واتسئەپ)" required>
+                </div>
+
+                <div class="form-section-title">📱 زانیاری مۆبایلەکەت</div>
+                
+                <div class="form-group custom-select-container" id="brandDropdown">
+                    <div class="select-trigger" data-placeholder="کۆمپانیای بەرهەمهێنەر هەڵبژێره">کۆمپانیای بەرهەمهێنەر هەڵبژێره</div>
+                    <div class="select-options-box">
+                        </div>
+                    <input type="hidden" id="brandSelect" required>
+                </div>
+                
+                <div class="form-group custom-select-container disabled" id="modelDropdown">
+                    <div class="select-trigger" data-placeholder="مۆدێلی مۆبایلەکە هەڵبژێره...">سەرەتا کۆمپانیا هەڵبژێرە...</div>
+                    <div class="select-options-box"></div>
+                    <input type="hidden" id="phoneModelSelect" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="phonePrice" placeholder="نرخ بە دۆلار ($)" required>
+                </div>
+
+                <div class="form-group custom-select-container disabled" id="storageDropdown">
+                    <div class="select-trigger" data-placeholder="قەبارەی بیرگە هەڵبژێره...">سەرەتا کۆمپانیا هەڵبژێره...</div>
+                    <div class="select-options-box"></div>
+                    <input type="hidden" id="storageSelect" required>
+                </div>
+
+                <div class="form-group custom-select-container disabled" id="colorDropdown">
+                    <div class="select-trigger" data-placeholder="ڕەنگی مۆبایلەکە هەڵبژێره...">سەرەتا کۆمپانیا هەڵبژێره...</div>
+                    <div class="select-options-box"></div>
+                    <input type="hidden" id="colorSelect" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="phoneCondition" placeholder="باری مۆبایل (پاک، کارتۆن گۆڕدراو...)" required>
+                </div>
+                
+                <div class="form-group custom-select-container" id="cityDropdown">
+                    <div class="select-trigger" data-placeholder="شارەکەت هەڵبژێره">شارەکەت هەڵبژێره</div>
+                    <div class="select-options-box">
+                        <div class="option-item" data-value="Erbil">هەولێر</div>
+                        <div class="option-item" data-value="Sulaymaniyah">سلێمانی</div>
+                        <div class="option-item" data-value="Duhok">دهۆک</div>
+                        <div class="option-item" data-value="Kirkuk">کەرکوک</div>
+                        <div class="option-item" data-value="Halabja">هەڵەبجە</div>
+                    </div>
+                    <input type="hidden" id="citySelect" required>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="phoneNote" placeholder="تێبینی زیاتر, ڕێژەی پاتری یان هەر کێشەیەکی هەیە..." rows="3"></textarea>
+                </div>
+
+                <div class="form-section-title">📸 بەڵگەنامە و وێنەکان</div>
+                
+                <div class="upload-container">
+                    <label class="upload-box" for="phoneImage">
+                        <span class="upload-icon">🖼️</span>
+                        <span class="upload-text">وێنەی مۆبایلەکە لێرە دابنێ</span>
+                        <span class="upload-hint">قەبارەی گونجاو (JPG, PNG)</span>
+                        <input type="file" id="phoneImage" accept="image/*" required>
+                    </label>
+                    <div class="file-preview-name" id="phoneImgPreview">هیچ وێنەیەک هەڵنەبژێردراوە</div>
+                </div>
+
+                <div class="upload-container">
+                    <label class="upload-box payment-upload" for="receiptImage">
+                        <span class="upload-icon">🧾</span>
+                        <span class="upload-text">وێنەی وەسڵی پارەدانی FIB</span>
+                        <span class="upload-hint">بۆ دڵنیابوونەوە لە چالاکبوونی ڕیکلامەکە</span>
+                        <input type="file" id="receiptImage" accept="image/*" required>
+                    </label>
+                    <div class="file-preview-name" id="receiptImgPreview">هیچ وەسڵێک هەڵنەبژێردراوە</div>
+                </div>
+
+                <button type="submit" class="btn-submit-form">🚀 ناردنی فەرمی بۆ پێداچوونەوە</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
